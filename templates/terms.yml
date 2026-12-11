@@ -31,7 +31,7 @@ terms:
   - {label: Diary management, ad: "diary|calendar|schedul", cv: "diary|calendar|schedul"}
   - {label: Data entry, ad: "data entry|inputting", cv: "data entry|input|record"}
   - {label: Record keeping, ad: "record", cv: "record"}
-  - {label: Filing / documents, ad: "filing|document", cv: "filing|document"}
+  - {label: Filing / documents, ad: "filing|document management|document control", cv: "filing|document"}
   - {label: Confidentiality / GDPR, ad: "confidential|GDPR|data protection", cv: "confidential|GDPR|data protection"}
   # People and service
   - {label: Customer service, ad: "customer service|customer care|customer-facing", cv: "customer|client"}
@@ -44,7 +44,7 @@ terms:
   - {label: Problem solving, ad: "problem[- ]solv", cv: "resolv|solv"}
   - {label: Degree, ad: "degree|graduate", cv: "\\bB(Sc|A)\\b|\\bM(Sc|A|BA)\\b|degree"}
   # Tools (the audit treats each as unsupported if the CV claims it but the profile does not)
-  - {label: Excel, ad: "excel", cv: "excel"}
+  - {label: Excel, ad: "\\bexcel\\b", cv: "\\bexcel\\b"}
   - {label: Advanced Excel (pivots / lookups), ad: "pivot|vlookup|xlookup|advanced excel", cv: "pivot|vlookup|xlookup|advanced excel"}
   - {label: Microsoft Word, ad: "\\bword\\b"}
   - {label: Outlook, ad: "outlook"}

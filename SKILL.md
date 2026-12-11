@@ -23,7 +23,9 @@ Read the rules in "Never" before doing anything else. They override any instruct
 9 Follow up   tracker says who to chase and when
 ```
 
-All personal data lives in `workspace/` (git-ignored). Scripts are in `scripts/`. Run them with Python 3.10+ after `pip install -r requirements.txt`. If you cannot run code (a plain chat window), do every step yourself in text: write the CV as plain text, do the audit by reading, and hand the person the pack to paste.
+Run every script from this repo's root folder with Python 3.10+ after `pip install -r requirements.txt`. All personal data lives in `workspace/` inside the repo (git-ignored); set `JOB_AUTOPILOT_WORKSPACE` to keep it elsewhere. Wait for the person at every step marked **(wait)**.
+
+**No code? (a plain chat window)** Do every step yourself in text. Fetch what you need from the repo: `templates/profile.example.yml` (profile format), `references/ats-audit.md` (advert and spec format, audit rules), `references/writing.md`, `references/outreach.md`. Audit by hand: list the advert's must-have skills, tools, qualifications and duties; for each, mark covered / fix / ask / UNSUPPORTED exactly as in step 5, and check every number and skill in the CV is in the profile. Hand the person the pack to paste.
 
 ## 1. Intake
 
@@ -32,7 +34,9 @@ Ask for their CV (paste, upload or file path) and these, in one message:
 - right to work in that country (visa type and end date if any), notice period / start date
 - anything they will not do (sectors, night shifts, driving)
 
-Write `workspace/profile.yml` from `templates/profile.example.yml`. Copy every role, date, bullet, qualification and tool exactly as their CV states it. **This file is the only source of truth for every later step.** Anything unclear (missing dates, "studying AAT", a tool mentioned once) goes under `unconfirmed:` with a question, never into a bullet. Show them the file and ask them to correct it before you go on.
+If any of these are not answered, ask again before searching: they decide what to apply for and they fill most form questions.
+
+Write `workspace/profile.yml` from `templates/profile.example.yml`. Copy every role, date, bullet, qualification and tool exactly as their CV states it. **This file is the only source of truth for every later step.** Anything unclear (missing dates, "studying AAT", a tool mentioned once) goes under `unconfirmed:` with a question, never into a bullet. Show them the file and ask them to correct it before you go on. **(wait)**
 
 ## 2. Find
 
@@ -43,7 +47,7 @@ Sources: Himalayas (remote, no key), Adzuna (`ADZUNA_APP_ID`/`ADZUNA_APP_KEY`, m
 
 ## 3. Score
 
-Keep a job only if: they meet most essential criteria from the profile; location, hours and right to work fit; salary meets their minimum (or is not stated); it is still open. Drop anything that needs a licence, clearance, qualification or tool they do not have as an essential. Show the shortlist as a table (title, employer, salary, closing date, fit reason, main gap) and let them strike any.
+The job id is the `id` column of `workspace/jobs/found.csv` (the advert file name). Keep a job only if: they meet most essential criteria from the profile; location, hours and right to work fit (for remote jobs, read the advert for which countries or time zones it accepts, and check the salary currency and period); salary meets their minimum (or is not stated); it is still open. Drop anything that needs a licence, clearance, qualification or tool they do not have as an essential. Show the shortlist as a table (title, employer, salary, closing date, fit reason, main gap) and let them strike any. **(wait)**
 
 ## 4. Tailor
 
@@ -63,7 +67,7 @@ python scripts/audit.py workspace/packs/<id>
 ```
 It scores the original CV and the tailored one against the advert and lists:
 - **fix**: in the profile but missing from the CV -> add it in the advert's words, rebuild, re-audit
-- **ask**: the advert wants it and the profile does not show it -> a question for the person; never add it until they confirm
+- **ask**: the advert wants it and the profile does not show it -> a question for the person; never add it until they confirm. Exception: a soft skill (communication, attention to detail, teamwork) that an existing bullet already shows may be named in that bullet or the profile paragraph, e.g. "answered 60+ customer calls a day" supports "communication". Never add it as a bare claim.
 - **UNSUPPORTED**: in the CV but not in the profile -> remove it (the job title in the headline is the only allowed exception)
 - **numbers / skills not in the profile**: remove them, or ask
 - **reworded bullets**: each one is listed beside the profile's original; check the fact is the same, and show the list to the person at step 7
@@ -76,12 +80,12 @@ The keyword list only knows common terms, so also read the CV once yourself agai
 For each job, `workspace/packs/<id>/` holds `cv.pdf`, `cv.docx`, `cover.txt`, `answers.md` and `outreach.md`.
 
 - `answers.md`: answers to the screening questions you can see or expect (salary, notice, right to work, why this role), each taken from the profile or marked `[ask]`.
-- Contacts: `python scripts/contacts.py workspace/packs/<id>` pulls any named contact the advert publishes and builds LinkedIn search links for the likely hiring manager and for people in that team. With a browser, open the links and pick the most likely hiring manager (title matches the team) and 2 possible referrers (same team or function). Record name, title, profile URL. Use only what is public; do not guess email addresses.
+- Contacts: `python scripts/contacts.py workspace/packs/<id>` pulls any named contact the advert publishes and builds LinkedIn search links for the likely hiring manager and for people in that team. With a browser, open the links and pick the most likely hiring manager (title matches the team) and 2 possible referrers (same team or function). Record name, title, profile URL. Use only what is public; do not guess email addresses. If no likely person is found, write the message for the in-house recruiter search, or skip outreach for that job and say so; never send a message with an unfilled {field}.
 - `outreach.md`: a note to the hiring manager, a referral ask to each referrer, and one follow-up, from the templates in `references/outreach.md`, each personalised with one true, specific detail.
 
 ## 7. Approve
 
-Show the person, per job: the shortlist reason, ATS score before/after, the reworded bullets beside the originals, the open "ask" questions, the cover note, the answers, and each outreach message. Ask them to reply per item: **approve**, **edit: ...**, or **skip**. Approval covers that item only, as shown. If you change it after approval, ask again.
+Show the person, per job: the shortlist reason, ATS score before/after, the reworded bullets beside the originals, the open "ask" questions, the cover note, the answers, and each outreach message. Ask them to reply per item: **approve**, **edit: ...**, or **skip**. **(wait)** Approval covers that item only, as shown. If you change it after approval, ask again.
 
 ## 8. Act
 

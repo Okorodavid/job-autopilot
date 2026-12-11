@@ -9,7 +9,7 @@ It never makes up experience, never types your passwords, and never sends anythi
 Paste this into your AI (Claude, ChatGPT, Gemini...):
 
 ```
-Read https://raw.githubusercontent.com/Okorodavid/job-autopilot/main/SKILL.md and follow it to run my job search. The other files it mentions are at https://github.com/Okorodavid/job-autopilot. Here is my CV:
+Read https://raw.githubusercontent.com/Okorodavid/job-autopilot/main/SKILL.md and follow it to run my job search. Fetch the other files it names from https://raw.githubusercontent.com/Okorodavid/job-autopilot/main/<path>. Here is my CV:
 ```
 
 then attach or paste your CV.

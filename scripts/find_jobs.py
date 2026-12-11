@@ -114,7 +114,8 @@ def main():
     p = load_profile()
     seen = set()
     if os.path.exists(FOUND):
-        seen = {r["url"] for r in csv.DictReader(open(FOUND, encoding="utf-8"))}
+        for r in csv.DictReader(open(FOUND, encoding="utf-8")):
+            seen.update({r["url"], (r["company"].lower(), r["title"].lower())})
     jobs = []
     for s in a.source.split(","):
         fn = {"himalayas": himalayas, "adzuna": adzuna, "reed": reed}.get(s.strip())
@@ -125,9 +126,10 @@ def main():
                 print(f"{s}: {e}")
     new = []
     for j in jobs:
-        if j["url"] in seen:
+        key = (j["company"].lower(), j["title"].lower())
+        if j["url"] in seen or key in seen:
             continue
-        seen.add(j["url"])
+        seen.update({j["url"], key})
         jid = slug(f"{j['company']}-{j['title']}", 60) + "-" + hashlib.md5(j["url"].encode()).hexdigest()[:5]
         write_ad(jid, {"TITLE": j["title"], "COMPANY": j["company"], "URL": j["url"], "SALARY": j["salary"], "TYPE": j.get("type", ""),
                        "LOCATION": j["location"], "POSTED": j["posted"], "CLOSING": j["closing"], "SOURCE": j["source"]}, j["description"])
