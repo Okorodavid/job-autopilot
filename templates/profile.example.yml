@@ -1,0 +1,66 @@
+# Copy to workspace/profile.yml and fill from the person's real CV.
+# Everything here is the evidence bank: the CV, cover notes, form answers and messages may only use what is written below.
+# This example person is fictional.
+
+name: Ada Example
+contact:
+  location: London E1
+  phone: "07000 000000"
+  email: ada.example@example.com
+  linkedin: https://www.linkedin.com/in/ada-example
+
+eligibility:
+  right_to_work: "British citizen"          # their exact words; e.g. "Graduate visa until Sep 2028, no sponsorship needed"
+  notice: "Available immediately"
+  hours: "Full time"                        # or "Up to 20 hours a week until 30 Nov 2026"
+  driving_licence: "No"
+
+targets:
+  titles: [Data Analyst, Reporting Analyst, Finance Assistant]
+  locations: [London, Remote UK]
+  country: gb                                # gb, us, ng, ...
+  min_salary: 28000
+  avoid: [commission only, night shifts]
+
+summary_facts:                               # short true facts the profile paragraph may use
+  - BSc Economics graduate with two years in finance operations and reporting
+
+roles:                                       # most recent first
+  - id: brightco
+    title: Finance and Reporting Assistant
+    org: BrightCo Ltd, London
+    dates: Mar 2024 – Present
+    bullets:
+      - Built a weekly sales report in Excel from three data sources for the operations director.
+      - Reconciled supplier statements and bank accounts each month, clearing differences before month-end close.
+      - Processed around 120 supplier invoices a week on Xero and answered supplier queries by phone and email.
+  - id: cafe
+    title: Shift Supervisor
+    org: Corner Cafe, Leeds
+    dates: Jun 2021 – Feb 2024
+    bullets:
+      - Ran shifts of 6 staff and cashed up the till at close.
+      - Handled customer complaints calmly and kept stock counts accurate.
+
+projects:
+  - id: dashboard
+    name: Sales Dashboard
+    desc: Personal project
+    dates: "2025"
+    bullets:
+      - Built a Tableau dashboard of 3 years of open retail data with monthly trends and regional splits.
+
+education:
+  - qualification: BSc Economics
+    institution: University of Leeds
+    dates: Sep 2018 – Jun 2021
+
+certifications:
+  - Microsoft Excel Associate (MO-200), 2024
+
+skills: [Excel, Xero, Tableau, SQL (basic), bank reconciliations, accounts payable, reporting, customer service]
+
+additional: []
+
+unconfirmed:                                 # questions for the person; nothing here goes on a CV until they confirm
+  - "Is the SQL from work or only from a course? Which queries have you written?"

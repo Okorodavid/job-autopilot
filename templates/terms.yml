@@ -1,0 +1,64 @@
+# ATS terms the audit looks for. "ad" is a regex run on the advert; "cv" (optional) is run on the CV and the profile.
+# Add sector terms here, or put job-specific ones in spec.json under ats_terms.
+terms:
+  # Finance and accounts
+  - {label: Accounts payable, ad: "accounts payable|purchase ledger|\\bAP\\b", cv: "accounts payable|purchase ledger"}
+  - {label: Accounts receivable, ad: "accounts receivable|sales ledger|\\bAR\\b", cv: "accounts receivable|sales ledger"}
+  - {label: Credit control, ad: "credit control|debt collection|aged debt", cv: "credit control|debt|chas"}
+  - {label: Bank reconciliations, ad: "bank rec|reconcil", cv: "reconcil"}
+  - {label: Month-end, ad: "month[- ]end|year[- ]end", cv: "month[- ]end|year[- ]end"}
+  - {label: Management accounts, ad: "management accounts|management report", cv: "management accounts|management report"}
+  - {label: Budgets and forecasting, ad: "budget|forecast", cv: "budget|forecast"}
+  - {label: Variance analysis, ad: "variance", cv: "variance"}
+  - {label: Invoices, ad: "invoic", cv: "invoic"}
+  - {label: Payroll, ad: "payroll", cv: "payroll"}
+  - {label: VAT, ad: "\\bVAT\\b|sales tax", cv: "\\bVAT\\b|sales tax"}
+  - {label: Journals, ad: "journal|nominal", cv: "journal|nominal"}
+  - {label: Fixed assets, ad: "fixed asset", cv: "fixed asset"}
+  - {label: Expenses, ad: "expense", cv: "expense"}
+  # Data and reporting
+  - {label: Data analysis, ad: "data analy|analys(e|ing) data", cv: "analy"}
+  - {label: Reporting / MI, ad: "report|\\bMI\\b|management information", cv: "report"}
+  - {label: Dashboards, ad: "dashboard", cv: "dashboard"}
+  - {label: KPIs, ad: "\\bKPI", cv: "\\bKPI"}
+  - {label: Data quality, ad: "data quality|data cleans|data integrity|accura", cv: "accura|cleans|quality|error"}
+  - {label: Stakeholders, ad: "stakeholder", cv: "stakeholder|director|manager|principal"}
+  # Project and admin
+  - {label: Project support / PMO, ad: "\\bPMO\\b|project support|project coordinat", cv: "project|sprint|delivery"}
+  - {label: RAID / risk, ad: "\\bRAID\\b|risk", cv: "risk"}
+  - {label: Agile, ad: "agile|scrum|sprint", cv: "agile|scrum|sprint"}
+  - {label: Minute taking / meetings, ad: "minute|meetings", cv: "minute|meeting"}
+  - {label: Diary management, ad: "diary|calendar|schedul", cv: "diary|calendar|schedul"}
+  - {label: Data entry, ad: "data entry|inputting", cv: "data entry|input|record"}
+  - {label: Record keeping, ad: "record", cv: "record"}
+  - {label: Filing / documents, ad: "filing|document", cv: "filing|document"}
+  - {label: Confidentiality / GDPR, ad: "confidential|GDPR|data protection", cv: "confidential|GDPR|data protection"}
+  # People and service
+  - {label: Customer service, ad: "customer service|customer care|customer-facing", cv: "customer|client"}
+  - {label: Telephone, ad: "telephone|phone", cv: "phone|telephone|call"}
+  - {label: Complaints, ad: "complaint", cv: "complaint"}
+  - {label: Teamwork, ad: "team player|teamwork|part of a team", cv: "team"}
+  - {label: Communication, ad: "communicat", cv: "communicat|present|report|liais"}
+  - {label: Attention to detail, ad: "attention to detail|accura|detail[- ]oriented", cv: "accura|detail|error"}
+  - {label: Deadlines / prioritising, ad: "deadline|prioriti", cv: "deadline|prioriti|on time"}
+  - {label: Problem solving, ad: "problem[- ]solv", cv: "resolv|solv|fix"}
+  - {label: Degree, ad: "degree|graduate", cv: "\\bB(Sc|A)\\b|\\bM(Sc|A|BA)\\b|degree"}
+  # Tools (the audit treats each as unsupported if the CV claims it but the profile does not)
+  - {label: Excel, ad: "excel", cv: "excel"}
+  - {label: Advanced Excel (pivots / lookups), ad: "pivot|vlookup|xlookup|advanced excel", cv: "pivot|vlookup|xlookup|advanced excel"}
+  - {label: Word / Outlook / Office, ad: "\\bword\\b|outlook|microsoft office|office 365|microsoft 365", cv: "\\bword\\b|outlook|microsoft office|office 365|microsoft 365"}
+  - {label: SQL, ad: "\\bSQL\\b", cv: "\\bSQL\\b"}
+  - {label: Python, ad: "python", cv: "python"}
+  - {label: Power BI, ad: "power ?bi", cv: "power ?bi"}
+  - {label: Tableau, ad: "tableau", cv: "tableau"}
+  - {label: Google Analytics, ad: "google analytics|\\bGA4\\b", cv: "google analytics|\\bGA4\\b"}
+  - {label: Sage, ad: "\\bsage\\b", cv: "\\bsage\\b"}
+  - {label: Xero, ad: "xero", cv: "xero"}
+  - {label: QuickBooks, ad: "quickbooks", cv: "quickbooks"}
+  - {label: SAP / Oracle / ERP, ad: "\\bSAP\\b|oracle|\\bERP\\b|netsuite", cv: "\\bSAP\\b|oracle|\\bERP\\b|netsuite"}
+  - {label: CRM / Salesforce, ad: "\\bCRM\\b|salesforce|hubspot", cv: "\\bCRM\\b|salesforce|hubspot"}
+  - {label: Jira / Trello, ad: "jira|trello|asana|monday\\.com", cv: "jira|trello|asana|monday\\.com"}
+  # Requirements that are yes/no facts
+  - {label: Driving licence, ad: "driving licen|own transport|own car", cv: "driving licen|own car"}
+  - {label: Professional qualification, ad: "\\bAAT\\b|\\bACCA\\b|\\bCIMA\\b|\\bACA\\b|\\bCPA\\b|part[- ]qualified|PRINCE2|\\bAPM\\b", cv: "\\bAAT\\b|\\bACCA\\b|\\bCIMA\\b|\\bACA\\b|\\bCPA\\b|qualified|PRINCE2|\\bAPM\\b"}
+  - {label: Security clearance, ad: "\\bSC\\b clear|security clearance|\\bDV\\b|BPSS", cv: "clearance|BPSS"}
