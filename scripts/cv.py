@@ -6,6 +6,7 @@ Titles, employers, dates, education and contact details always come from workspa
 so the tailoring step can reorder and reword bullets but cannot invent a job, a date or a qualification.
 Layout is single column, real text, standard headings and no tables, images or text boxes, which ATS parsers read cleanly.
 """
+import json
 import os
 import sys
 
@@ -42,6 +43,11 @@ def resolve(spec, p):
             raise SystemExit(f"spec project id '{r['id']}' is not in profile.yml")
         base = projects[r["id"]]
         out_projects.append(dict(title=base["name"], org=base.get("desc", ""), dates=base.get("dates", ""), bullets=r.get("bullets") or base.get("bullets", [])))
+    for key in ("certifications", "additional"):
+        allowed = set(p.get(key, []) or [])
+        bad = [x for x in spec.get(key, []) or [] if x not in allowed]
+        if bad:
+            raise SystemExit(f"spec {key} not in profile.yml (copy them exactly or add them to the profile once the person confirms): {bad}")
     c = p.get("contact", {}) or {}
     contact = "  |  ".join(x for x in (c.get("location"), c.get("phone"), c.get("email"), c.get("linkedin")) if x)
     return dict(
@@ -203,6 +209,9 @@ def main(spec_path):
     build_docx(cv, os.path.join(out, "cv.docx"))
     letter = (p.get("targets", {}) or {}).get("country", "gb").lower() in ("us", "ca")
     pages = build_pdf(cv, os.path.join(out, "cv.pdf"), letter=letter)
+    odd = sorted({ch for ch in json.dumps(cv, ensure_ascii=False) if ord(ch) > 255 and ch not in "\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u20ac"})
+    if odd:
+        print(f"  note: the PDF font can't show {''.join(odd)} - upload cv.docx instead, or save it as PDF from Word")
     print(f"{out}: cv.docx + cv.pdf, {pages} page(s)" + ("  <- over 2 pages: cut bullets" if pages > 2 else ""))
 
 

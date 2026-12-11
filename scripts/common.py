@@ -2,8 +2,14 @@
 import json
 import os
 import re
+import sys
 
 import yaml
+
+try:  # job titles can contain any script; a cp1252 console must not crash on them
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except AttributeError:
+    pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WS = os.environ.get("JOB_AUTOPILOT_WORKSPACE", os.path.join(ROOT, "workspace"))

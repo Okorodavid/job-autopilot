@@ -6,22 +6,22 @@ It never makes up experience, never types your passwords, and never sends anythi
 
 ## Start
 
-Paste this into your AI (Claude, ChatGPT, Gemini, Codex, Cursor...):
+Paste this into your AI (Claude, ChatGPT, Gemini...):
 
 ```
-Use the skill at https://github.com/Okorodavid/job-autopilot to run my job search. Read SKILL.md first and follow it. Here is my CV:
+Read https://raw.githubusercontent.com/Okorodavid/job-autopilot/main/SKILL.md and follow it to run my job search. The other files it mentions are at https://github.com/Okorodavid/job-autopilot. Here is my CV:
 ```
 
 then attach or paste your CV.
 
-**Claude Code / Codex / Gemini CLI** (can run the scripts, best results):
+**Claude Code** (runs the scripts, best results):
 ```
 git clone https://github.com/Okorodavid/job-autopilot ~/.claude/skills/job-autopilot
 pip install -r ~/.claude/skills/job-autopilot/requirements.txt
 ```
-Then say "find me jobs" in a new session.
+Then say "find me jobs" in a new session. Other coding agents (Codex, Gemini CLI, Cursor): clone the repo and tell the agent to read SKILL.md.
 
-**Claude.ai**: Settings > Capabilities > Skills > upload this repo as a zip.
+**Claude.ai**: add it as a custom skill (zip of this repo) from the Skills section of settings.
 
 ## What it needs
 

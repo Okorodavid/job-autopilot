@@ -11,6 +11,7 @@ Writes workspace/jobs/ads/<id>.txt for each job and appends new rows to workspac
 """
 import argparse
 import csv
+import hashlib
 import os
 import re
 import sys
@@ -127,7 +128,7 @@ def main():
         if j["url"] in seen:
             continue
         seen.add(j["url"])
-        jid = slug(f"{j['company']}-{j['title']}", 70)
+        jid = slug(f"{j['company']}-{j['title']}", 60) + "-" + hashlib.md5(j["url"].encode()).hexdigest()[:5]
         write_ad(jid, {"TITLE": j["title"], "COMPANY": j["company"], "URL": j["url"], "SALARY": j["salary"], "TYPE": j.get("type", ""),
                        "LOCATION": j["location"], "POSTED": j["posted"], "CLOSING": j["closing"], "SOURCE": j["source"]}, j["description"])
         score, reason = fit(j, p)

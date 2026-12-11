@@ -65,8 +65,11 @@ It scores the original CV and the tailored one against the advert and lists:
 - **fix**: in the profile but missing from the CV -> add it in the advert's words, rebuild, re-audit
 - **ask**: the advert wants it and the profile does not show it -> a question for the person; never add it until they confirm
 - **UNSUPPORTED**: in the CV but not in the profile -> remove it (the job title in the headline is the only allowed exception)
+- **numbers / skills not in the profile**: remove them, or ask
+- **reworded bullets**: each one is listed beside the profile's original; check the fact is the same, and show the list to the person at step 7
+- **headline**: must be the advert's job title
 
-Repeat until fix and UNSUPPORTED are empty. Collect the "ask" questions across all jobs into one list ranked by how many jobs each answer would unlock.
+The keyword list only knows common terms, so also read the CV once yourself against the profile, line by line. Repeat until fix, UNSUPPORTED, numbers and skills are empty. Collect the "ask" questions across all jobs into one list ranked by how many jobs each answer would unlock.
 
 ## 6. Pack and contacts
 
@@ -78,7 +81,7 @@ For each job, `workspace/packs/<id>/` holds `cv.pdf`, `cv.docx`, `cover.txt`, `a
 
 ## 7. Approve
 
-Show the person, per job: the shortlist reason, ATS score before/after, the open "ask" questions, the cover note, the answers, and each outreach message. Ask them to reply per item: **approve**, **edit: ...**, or **skip**. Approval covers that item only, as shown. If you change it after approval, ask again.
+Show the person, per job: the shortlist reason, ATS score before/after, the reworded bullets beside the originals, the open "ask" questions, the cover note, the answers, and each outreach message. Ask them to reply per item: **approve**, **edit: ...**, or **skip**. Approval covers that item only, as shown. If you change it after approval, ask again.
 
 ## 8. Act
 
@@ -97,7 +100,7 @@ Site-specific tips for Workday, SmartRecruiters, SuccessFactors, iCIMS, Greenhou
 
 ## 9. Follow up
 
-`python scripts/tracker.py due` lists applications with no reply after 7 days and messages with no reply after 5 working days. Draft one follow-up each (template in `references/outreach.md`), get approval, send, then stop chasing that person.
+`python scripts/tracker.py due` lists applications and messages with no reply after 7 days. Draft one follow-up each (template in `references/outreach.md`), get approval, send, then stop chasing that person.
 
 Each session, start with `python scripts/tracker.py summary` so the person sees where things stand.
 
